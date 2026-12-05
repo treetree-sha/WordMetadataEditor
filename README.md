@@ -12,153 +12,153 @@
 <p align="center">
   <img src="https://img.shields.io/badge/Release-v1.3.0-blue?style=flat-square&logo=github" alt="Release">
   <img src="https://img.shields.io/badge/License-MIT-green?style=flat-square" alt="License">
+  <img src="https://img.shields.io/badge/Platform-Windows%20x64-0078D4?style=flat-square&logo=windows11" alt="Platform">
   <img src="https://img.shields.io/badge/Style-Win11%20Fluent%20Design-0078D4?style=flat-square&logo=windows11" alt="Style">
   <img src="https://img.shields.io/badge/Python-3.9%2B-blue?style=flat-square&logo=python" alt="Python">
   <img src="https://img.shields.io/badge/GUI-PySide6%20%2B%20FluentWidgets-purple?style=flat-square" alt="GUI">
 </p>
 
-一套基于 **PySide6** 与 **Windows 11 Fluent Design** 打造的 Office 文件元数据及文件系统属性编辑软件，支持 Microsoft Word、Excel 和 PowerPoint。
-
----
-
-## v1.3.0：XLSB 与旧版 Office 文件
-
-| 文件类型 | 支持格式 |
-| --- | --- |
-| Word 文档 | `.docx`、`.docm`、常见未加密 `.doc` |
-| Excel 工作簿 | `.xlsx`、`.xlsm`、`.xlsb`、未加密 BIFF8 `.xls`（97–2003） |
-| PowerPoint 演示文稿 | `.pptx`、`.pptm`、常见未加密 `.ppt`（97–2003） |
-
-- 新格式已接入单文件浏览、拖拽、混合批量处理、递归扫描、属性脱敏及 Windows 文件时间同步。
-- `.xlsb` 直接修改包内属性，保留二进制工作簿、公式和其他部件；兼容通过 Default 或 Override 声明主部件内容类型的文件。
-- `.doc` / `.xls` / `.ppt` 在 Windows 上通过系统 OLE 属性接口读写；无需安装 Office，也无需增加第三方运行依赖。采用临时副本、属性回读验证及原子替换保存。
-- 更新作者、修改者、标题、备注、公司、时间、修订号等摘要属性，同时保留未知属性、自定义属性及非属性流。加密文件、错误扩展名和不支持的旧格式会被拒绝修改。
-- 不保证所有应用都显示或保留相同统计值。实测旧版 `.doc` 的 Word 界面可能采用内部统计而不采用摘要中的编辑时长；界面会显示此限制。正文、修订、批注和云端历史不属于属性脱敏范围。
-
-v1.3.0 Windows x64 绿色版已包含上述格式支持，下载入口与 SHA-256 校验文件见下方；历史版本继续保留。
-
----
-
-## v1.2.0：Excel 与 PowerPoint 支持
-
-| 文件类型 | 支持格式 |
-| --- | --- |
-| Word 文档 | `.docx`、`.docm` |
-| Excel 工作簿 | `.xlsx`、`.xlsm` |
-| PowerPoint 演示文稿 | `.pptx`、`.pptm` |
-
-- **单文件编辑**：浏览、拖拽、查看及修改作者、最后修改者、标题、备注、公司、创建/修改时间、总编辑时间与修订号。
-- **混合批量处理**：三类文件可加入同一任务，支持递归扫描文件夹、统一属性、随机时间范围和属性脱敏，自动跳过 `~$` 临时文件。
-- **内容保留**：仅更新文件属性；工作表、公式、图表、幻灯片、图片与 VBA 二进制内容按原始字节复制。缺失的属性文件会补建并注册到包中。
-- **保存与结果反馈**：同目录临时文件及原子替换；损坏或格式不匹配的文件报告失败，批量任务结束后保留每个文件的处理结果。
-- **时间修复**：修复批量创建时间未生效；界面使用本地时间，文件属性存为 UTC；修复 64 位 Windows 文件时间同步。
-
-范围：本工具修改的是整个文件的属性，不编辑单元格或幻灯片正文。v1.2.0 发行版不支持旧版 `.doc` / `.xls` / `.ppt`、`.xlsb` 和加密文件。总编辑时间等属性在不同 Office 应用中的显示及保留方式可能不同；Excel 可能不显示该字段。Microsoft 的 [Excel 内置文档属性说明](https://learn.microsoft.com/en-us/office/vba/api/excel.workbook.builtindocumentproperties) 也指出，并非每个内置属性都有已定义的值。脱敏处理清理此工具列出的属性，不清理正文、批注、修订记录或自定义属性。
-
-当前 v1.3.0 下载包含本节功能与上方新增的旧格式支持；此处保留 v1.2.0 功能说明作为版本历史。
-
----
-
-## 📋 Release v1.1.0 更新日志 (Changelog)
-
-- 📝 **新增【备注 / 摘要说明 (Comments)】编辑**：单文件精细编辑与批量处理模式全面支持查看、统一修改 Word 文档备注（`dc:description`）信息，脱敏时支持一键清空。
-- 🎲 **新增【随机编辑总时长范围】与【随机创建时间范围】**：批量修改模式下新增在指定区间内（如 30~180 分钟）随机生成总编辑时间与创建时间。
-- 🎨 **全新 Win11 3D Fluent Design 软件图标**：内置专属设计的 3D 立体悬浮图标，打包为 `.exe` 文件后窗口与任务栏完整原生呈现。
-- 🛡️ **本地隐私安全隔离**：优化脚本启动配置与路径保护，`.agents` 配置与本地开发路径已安全隔离。
-- ⚡ **打包体积与启动优化**：优化 PyInstaller 打包构建流程，剔除冗余依赖，软件体积更小且启动迅速。
+一套基于 **PySide6** 与 **Windows 11 Fluent Design** 打造的 Office 文件元数据及文件系统属性编辑软件，支持 Microsoft Word、Excel 和 PowerPoint（涵盖现代 OOXML、二进制 `.xlsb` 及旧版 Office 97–2003 OLE 格式）。
 
 ---
 
 ## 📥 绿色版快速下载 (Release Download)
 
-无需安装 Python 或配置任何依赖环境，直接下载 Windows 独立单文件版：
+无需安装 Python 或 Microsoft Office，直接下载 Windows x64 独立单文件版：
 
 👉 **[查看 v1.3.0 发行版](https://github.com/treetree-sha/WordMetadataEditor/releases/tag/v1.3.0)**
 
-- [下载 EXE 单文件版](https://github.com/treetree-sha/WordMetadataEditor/releases/download/v1.3.0/OfficeMetadataEditor_v1.3.0_x64.exe)
-- [下载 ZIP（含使用说明与许可证）](https://github.com/treetree-sha/WordMetadataEditor/releases/download/v1.3.0/OfficeMetadataEditor_v1.3.0_x64.zip)
+- [下载 EXE 单文件版 (`OfficeMetadataEditor_v1.3.0_x64.exe`)](https://github.com/treetree-sha/WordMetadataEditor/releases/download/v1.3.0/OfficeMetadataEditor_v1.3.0_x64.exe)
+- [下载 ZIP（含使用说明与 MIT 许可证）](https://github.com/treetree-sha/WordMetadataEditor/releases/download/v1.3.0/OfficeMetadataEditor_v1.3.0_x64.zip)
 - [下载 SHA-256 校验文件](https://github.com/treetree-sha/WordMetadataEditor/releases/download/v1.3.0/OfficeMetadataEditor_v1.3.0_x64.SHA256.txt)
+
+---
+
+## 📁 支持的文件格式
+
+目前共支持 **10 种** Office 文件格式：
+
+| 文件类型 | 支持格式 |
+| --- | --- |
+| Word 文档 | `.docx`、`.docm`、常见未加密 `.doc`（Word 97–2003） |
+| Excel 工作簿 | `.xlsx`、`.xlsm`、`.xlsb`、未加密 BIFF8 `.xls`（Excel 97–2003） |
+| PowerPoint 演示文稿 | `.pptx`、`.pptm`、常见未加密 `.ppt`（PowerPoint 97–2003） |
 
 ---
 
 ## 🌟 核心功能特性
 
-1. **📄 单文件精细编辑 (Single File Editor)**
-   * **拖拽支持**：拖拽支持的 Word、Excel 或 PowerPoint 文件至窗口即可加载文件属性。
-   * **核心属性修改**：
-     * **作者 (Creator)** & **最后修改者 (Last Modified By)**
-     * **创建时间 (Created Time)** & **修改时间 (Modified Time)**（提供“一键设为当前时间”）
-     * **总编辑时间 (Total Editing Time)**（单位：分钟，如设为 `120` 表示 2 小时）
-     * **修订版本号 (Revision)**
-     * 公司名称 (Company) & 文档标题 (Title)
-   * **一键脱敏**：快速清空作者、修改人、公司名称，并将总编辑时间归零。
+1. **📄 单文件属性精修 (Single File Editor)**
+   - **浏览与拖拽导入**：支持点击浏览或将任意受支持的 Word、Excel、PowerPoint 文件直接拖拽至窗口加载。
+   - **核心属性查看与修改**：
+     - **作者 (`Creator`)** 与 **最后修改者 (`Last Modified By`)**
+     - **公司 / 单位 (`Company`)** 与 **文档标题 (`Title`)**
+     - **备注 / 摘要说明 (`Comments / Description`)**
+     - **创建时间 (`Created Time`)** 与 **修改时间 (`Modified Time`)**：界面以本地时间（`YYYY-MM-DD HH:MM:SS`）显示，写入时自动转为 UTC；若未改动显示文本，将保留原始亚秒精度；提供“设为当前”快捷按钮。
+     - **总编辑时间 (`Total Editing Time`)**（单位：分钟）与 **修订版本号 (`Revision Number`)**
+   - **一键脱敏 / 抹去隐私**：清空作者、最后修改者、公司名称与备注说明，并将总编辑时间重置为 `0`、修订版本号重置为 `1`。
+   - **重置 / 恢复原始值**：一键从磁盘重新加载当前文件的原始属性。
 
-2. **📂 批量处理与脱敏 (Batch Processing)**
-   * 支持混合选择多个 Word、Excel、PowerPoint 文件或扫描整个文件夹（递归子目录）。
-   * 采用后台多线程处理（UI 界面顺滑不卡顿），支持实时进度条显示与表格状态更新。
-   * 支持统一批量设置作者、修改人、编辑时间或一键清理隐私。
+2. **📂 多格式混合批量处理与脱敏 (Mixed-Format Batch Processing)**
+   - **混合导入与递归扫描**：支持在同一任务中混合添加 Word、Excel、PowerPoint 文件，或递归扫描整个文件夹并自动去重、跳过 `~$` Office 临时锁定文件。
+   - **后台多线程与状态保留**：采用 `QThread` 后台线程执行批量任务，界面不卡顿；执行期间锁定导入、清空及规则配置控件防止列表错位，实时显示进度条，并在任务完成后保留每个文件的“成功 / 失败”状态及错误悬停提示。
+   - **灵活的批量规则配置**：支持统一设置作者、修改人、备注，固定或按指定区间随机生成总编辑时间，固定或按指定区间随机生成创建时间，以及批量一键隐私脱敏。
 
-3. **⏰ Windows 文件系统时间同步联动 (NTFS Sync)**
-   * 勾选“同步更新系统文件时间”后，软件在修改 Office 文件属性的同时，通过 Win32 API 自动修改 Windows NTFS 文件系统的 **【创建时间 (ctime)】** 与 **【修改时间 (mtime)】**。
+3. **🛡️ 无损双引擎与安全保存机制 (Lossless Dual-Engine & Atomic Save Protection)**
+   - **OOXML 与 XLSB 包引擎 (`metadata_engine.py`)**：仅更新 `docProps/core.xml` 与 `docProps/app.xml`（属性部件缺失时自动补建并在 `[Content_Types].xml` 与 `_rels/.rels` 中注册；兼容通过 `Default` 或 `Override` 声明主部件内容类型的 `.xlsb` 文件），文档正文、工作表、公式、图表、幻灯片、图片及 `vbaProject.bin` 宏流均按原始字节无损保留。
+   - **Windows 原生 OLE 引擎 (`ole_metadata.py`)**：通过 Windows `ole32` COM 接口（`IPropertySetStorage` / `IPropertyStorage`）读写 `.doc` / `.xls` / `.ppt` 的 `SummaryInformation` 与 `DocumentSummaryInformation`，仅依赖 Python 标准库 `ctypes`，无需安装 Office 或 `pywin32` 运行时；保留未知属性、自定义属性集及非属性/VBA 流。
+   - **前置校验与原子替换**：写入前识别并拒绝设密码加密的文件、扩展名不匹配文件以及损坏或不支持的容器；写入过程先操作同目录临时副本，旧版格式执行属性回读校验，最后通过原子替换（`os.replace` 并针对 Windows 短暂文件占用重试）落盘，避免写入异常破坏原文件。
 
-4. **🎨 Windows 11 Fluent Design 高颜值界面**
-   * 支持 **暗黑模式 (Dark Mode)** 和 **浅色模式 (Light Mode)** 无缝切换。
-   * 支持 **简体中文 / English 界面语言无缝切换**。
+4. **⏰ Windows NTFS 文件系统时间同步 (Windows NTFS Timestamp Sync)**
+   - 开启同步开关后，保存元数据的同时通过 64 位安全的 Win32 `CreateFileW` / `SetFileTime` API 同步修改 Windows NTFS 文件系统的 **创建时间 (`ctime`)** 与 **修改时间 (`mtime`)**。
 
-5. **👤 作者信息与 GitHub 联动**
-   * 设置页面内置作者 GitHub 个人主页与项目开源仓库链接。
+5. **🎨 Windows 11 Fluent Design 界面**
+   - 支持 **暗黑模式 (Dark Mode)** 与 **浅色模式 (Light Mode)** 切换。
+   - 支持 **简体中文 / English** 界面语言实时无缝切换（`ui/i18n.py`）。
+   - 内置“设置与关于”页面，提供主题、语言配置与开源仓库入口。
+
+---
+
+## ⚠️ 适用范围与已知说明
+
+- 本工具仅修改文件级元数据属性，不编辑文档正文、工作表单元格、幻灯片内容、修订记录、文档内批注讨论、自定义属性集或云端版本历史。
+- 带有打开密码的加密文件，以及 97–2003 之前的不支持旧格式会被安全拒绝，原文件保持字节不变。
+- 不同 Office 应用对统计类属性的显示与保留策略存在差异：例如 Excel 界面通常不展示总编辑时间，Microsoft 的 [Excel 内置文档属性说明](https://learn.microsoft.com/en-us/office/vba/api/excel.workbook.builtindocumentproperties) 也指出并非每个内置属性都具有已定义值；Word 打开旧版 `.doc` 时可能优先展示 `WordDocument` 内部统计值而非摘要属性中的总编辑时长，单文件编辑界面已对此给出明确提示。
 
 ---
 
 ## 📂 项目结构
 
-```
+```text
 WordMetadataEditor/
-├── metadata_engine.py      # 统一属性引擎及 Win32 时间同步
-├── ole_metadata.py         # Windows 原生 OLE 属性读写和旧格式检查
-├── metadata_errors.py      # 文件/加密错误类型
-├── main.py                 # 主程序入口 (FluentWindow 导航框架)
-├── run.bat                 # Windows 一键启动脚本
-├── tests/                  # Office 属性、完整性和界面回归测试
-├── README.md               # 中文说明文档
-├── README_EN.md            # English Documentation
-└── ui/                     # UI 视图模块
-    ├── __init__.py
-    ├── i18n.py                   # 国际化多语言引擎 (Simplified Chinese & English)
-    ├── file_filters.py           # 统一 Office 文件选择过滤器
-    ├── single_file_interface.py  # 单文件精修页面
-    ├── batch_interface.py        # 批量处理与脱敏页面
-    └── settings_interface.py     # 设置与关于页面 (包含语言切换与 GitHub 作者链接)
+├── main.py                      # 主程序入口 (FluentWindow 导航框架)
+├── metadata_engine.py           # 统一元数据引擎 (OOXML/XLSB/OLE 调度与 Win32 时间同步)
+├── ole_metadata.py              # Windows 原生 OLE 结构化存储读写与旧格式校验
+├── metadata_errors.py           # 元数据与加密异常定义
+├── create_test_docx.py          # 本地测试样本生成辅助脚本
+├── assets/                      # 应用图标资源 (app_icon.png, app_icon.ico)
+├── ui/                          # 图形界面模块
+│   ├── __init__.py
+│   ├── i18n.py                  # 简体中文 / English 国际化管理器
+│   ├── file_filters.py          # 统一 Office 文件选择过滤器
+│   ├── single_file_interface.py # 单文件属性精修页面
+│   ├── batch_interface.py       # 混合批量处理与脱敏页面
+│   └── settings_interface.py    # 设置与关于页面
+├── tests/                       # 自动化回归测试套件
+│   ├── README.md                # 测试说明与可选真实 Office 验证指南
+│   ├── test_office_metadata.py  # OOXML 与 XLSB 读写、保留及原子替换测试
+│   ├── test_legacy_metadata.py  # OLE 旧格式、加密拒绝与完整性测试
+│   └── test_office_ui.py        # Qt 界面表单、拖拽、语言切换与后台批处理测试
+├── tools/
+│   └── native_office_check.py   # 可选：调用本机 Office 复核真实样本的工具
+├── README.md                    # 简体中文说明文档
+├── README_EN.md                 # English Documentation
+├── RELEASE_NOTES_v1.2.0.md      # v1.2.0 版本说明
+├── RELEASE_NOTES_v1.3.0.md      # v1.3.0 版本说明
+└── LICENSE                      # MIT 开源许可证
 ```
 
 ---
 
-## 🚀 启动与打包指南
+## 🚀 快速开始、测试与打包
 
-### 1. 本地启动运行
-- **方法一**：在 Windows 资源管理器中双击 **`run.bat`**。
-- **方法二**：命令行启动
-使用 Python 环境运行 `main.py`：
+### 1. 从源码运行
+
+需要 Python 3.9 及以上版本（Windows 平台可完整启用 NTFS 时间同步与旧版 OLE 属性支持）：
 
 ```bash
+pip install PySide6 PySide6-Fluent-Widgets
 python main.py
 ```
 
-### 2. 验证源码
+### 2. 运行自动化测试
 
-安装测试依赖 `pytest`、`python-docx`、`openpyxl`、`python-pptx` 后运行（应用运行依赖仍为 `PySide6` 与 `PySide6-Fluent-Widgets`）：
+安装测试依赖后运行测试套件：
 
 ```powershell
+pip install pytest python-docx openpyxl python-pptx pywin32
 python -m pytest tests -q
 ```
 
-测试覆盖十种格式的属性及容器行为、非属性内容一致性、缺失属性补建、写入失败保护、加密拒绝、Windows 时间同步和 Qt 混合批量处理。Windows OLE 测试使用 `pywin32` 作为独立样本生成/校验依赖；正式软件的旧格式后端仅使用 `ctypes`。真实 Office 样本与独立打开检查见 [测试说明](tests/README.md)。宏流测试使用合成载荷，不执行 VBA。
+- 测试涵盖 10 种格式的元数据读写、非属性部件/VBA 流保留、缺失属性补建、写入失败原子保护、加密文件拒绝、Windows NTFS 时间同步、Qt 界面操作及多线程混合批量处理。
+- 正式软件的旧版 OLE 后端仅使用标准库 `ctypes`；`pywin32` 仅用于测试中独立生成和读取复合文档样本。宏流测试使用合成二进制载荷，不执行 VBA。
+- 如需在本地使用真实 Microsoft Office 进行端到端只读复核，请参阅 [测试说明](tests/README.md)。
 
 ### 3. 打包为 Windows 单文件 EXE
-使用 PyInstaller 进行打包：
+
+使用 PyInstaller 进行独立打包：
+
 ```bash
 pyinstaller --noconsole --onefile --icon="assets/app_icon.ico" --add-data "assets;assets" --name "OfficeMetadataEditor_v1.3.0_x64" --exclude-module PyQt5 --clean main.py
 ```
+
+---
+
+## 📋 版本更新日志 (Changelog)
+
+- **v1.3.0**：新增 `.xlsb` 及常见未加密旧版 `.doc` / `.xls` / `.ppt`（97–2003）支持，基于 Windows 原生 `ctypes` OLE 接口读写属性并保留未知/自定义属性及非属性流，支持格式扩展至 10 种；补充加密拒绝与旧版 `.doc` 统计提示。详见 [v1.3.0 发布说明](RELEASE_NOTES_v1.3.0.md)。
+- **v1.2.0**：新增 Excel（`.xlsx` / `.xlsm`）与 PowerPoint（`.pptx` / `.pptm`）支持，统一为 Office 文档属性编辑器；新增多格式混合批量处理、缺失属性补建、原子保存与占位重试，并修复批量创建时间、本地时间/UTC 转换及 64 位 Windows 文件时间同步。详见 [v1.2.0 发布说明](RELEASE_NOTES_v1.2.0.md)。
+- **v1.1.0**：新增备注 / 摘要说明（`dc:description`）单文件与批量编辑及一键清空；批量模式新增总编辑时间与创建时间的随机区间生成；引入 Win11 3D Fluent Design 应用图标并优化 PyInstaller 打包体积与启动速度。
 
 ---
 

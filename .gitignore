@@ -26,8 +26,15 @@ dist/
 # Test documents
 test_documents/
 
-# Agents workspace rules
+# Local AI assistant & workspace configs
 .agents/
+.claude/
+.codex/
+.cursor/
+.gemini/
+.aider*
+AGENTS.md
+CLAUDE.md
 
 # Local startup batch script
 run.bat
